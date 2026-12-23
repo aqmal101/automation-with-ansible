@@ -23,8 +23,8 @@ The goal is to understand how Ansible can automate routine administration tasks 
 
 | No. | Topic | Progress |
 |---|---|---|
-| 01 | Introduction to Ansible | To document |
-| 02 | Ansible Fundamentals | To document |
+| 01 | Introduction to Ansible | Done |
+| 02 | Ansible Fundamentals | In Progress |
 | 03 | Installing Ansible | To document |
 | 04 | Ansible Administration I | To document |
 | 05 | Ansible Administration II | To document |
