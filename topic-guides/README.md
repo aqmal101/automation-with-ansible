@@ -1,4 +1,4 @@
-# Docker Fundamentals — Topic Guides
+# Automation with Ansible — Topic Guides
 
 This guide summarizes the learning objectives, concepts, commands, exercises, expected outcomes, troubleshooting, and key takeaways for each chapter. The chapter folders remain the primary resource for detailed notes, lab steps, screenshots, and exercise results.
 
@@ -6,13 +6,15 @@ This guide summarizes the learning objectives, concepts, commands, exercises, ex
 
 ### 01 — Introduction to Ansible
 
-- **Learning Objectives:** Define Ansible, explain why automation is useful, and identify common use cases.
-- **Key Concepts:** Configuration management, task automation, idempotence, control node, managed nodes, and agentless operation.
-- **Commands Reference:** No command reference is established yet; add the introductory commands and examples from the course here.
-- **Hands-on Practice:** Use the chapter folder for introductory exercises and record the environment and steps followed.
-- **Expected vs. Actual Results:** Document what the exercise is intended to demonstrate, then record the actual output and any differences.
-- **Troubleshooting:** Record setup, terminology, and connectivity questions encountered during introductory exercises.
-- **Key Takeaways:** Summarize where Ansible fits in an automation workflow and what it manages.
+This chapter introduces Ansible through five topics: [what Ansible is](../1-introduction-to-ansible/1.1-what-is-ansible/README.md), [use cases](../1-introduction-to-ansible/1.2-use-case-ansible/README.md), [how it works](../1-introduction-to-ansible/1.3-how-ansible-works/README.md), [Ansible vs. Ansible Core](../1-introduction-to-ansible/1.4-ansible-vs-ansible-core/README.md), and the [release cycle](../1-introduction-to-ansible/1.5-ansible-release-cycle/README.md).
+
+- **Learning Objectives:** Explain Ansible as an IT automation tool; identify where it is useful; describe the control-node/managed-node workflow; distinguish the Ansible community package from `ansible-core`; and explain why release and maintenance status matters when choosing a version.
+- **Key Concepts:** Configuration management, application deployment, cloud and network automation, orchestration, agentless operation, modules, plugins, collections, control node, managed nodes, Ansible Automation Platform (AAP), `ansible` community package, `ansible-core`, release cadence, maintenance windows, and end of life (EOL).
+- **Commands Reference:** This is a conceptual chapter and does not yet define a required command lab. For version/release exploration, use `ansible --version` if Ansible is installed and compare the result with the official release and maintenance documentation. Do not treat version data in older notes as current without checking the official source.
+- **Hands-on Practice:** (1) For each use case in section 1.2, write one concrete task Ansible could automate. (2) Draw the execution flow from control node to managed node, labeling the connection, module, and any relevant plugin/collection. (3) Compare the community package and `ansible-core` using section 1.4, noting which collections/content are included or separately installed. (4) If Ansible is available, record `ansible --version`, then find its release's maintenance/EOL status in the official documentation. Keep this as a learning exercise; no production host changes are needed.
+- **Expected vs. Actual Results:** You should be able to explain the five topics in your own words, map a basic control-node workflow, and identify the installed version (if available). Record your actual command output and any uncertainties; do not claim a version check was performed if Ansible is not installed.
+- **Troubleshooting:** If `ansible --version` is not recognized, note that installation and PATH setup are covered in chapter 3 rather than assuming Ansible is present. If package terminology or release dates conflict across sources, prefer the official Ansible documentation and note the source/date. Chapter concepts do not require SSH connectivity; connectivity troubleshooting belongs with a later practical lab.
+- **Key Takeaways:** Ansible automates tasks across systems using readable automation content. Its control-node architecture, use cases, package/content model, and release lifecycle are separate ideas: understand each before moving on to installation and hands-on administration.
 
 ### 02 — Ansible Fundamentals
 
