@@ -45,7 +45,7 @@
     Jakarta
     Bogor
     ```
-    ![inventory](../../images/4/4.2/mkdir.png)
+    ![inventory](../../images/4/4.2/inventory.png)
 
 #### 2. Verify the managed hosts or groups in the custom the inventory file.
 
