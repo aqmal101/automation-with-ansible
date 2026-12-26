@@ -4,20 +4,20 @@
 ```powershell
 student@pod-username-controller:~$ ansible all -m command -a "hostname"
 ```
-![show hostname all node](../../images/4/4.1/hostname_all.png)
+![show hostname all node](../../images/4/lab-4.1/hostname_all.png)
 
 #### 2. Show facts from managed1.
 ```powershell
 student@pod-username-controller:~$ ansible pod-username-managed1 -m setup 
 ```
-![show fact pod managed1](../../images/4/4.1/pod2_setup.png)
+![show fact pod managed1](../../images/4/lab-4.1/pod2_setup.png)
 
 #### 3. Check information localhost.
 ```powershell
 student@pod-username-controller:~$ ansible localhost -m command -a 'id'
 student@pod-username-controller:~$ ansible localhost -u student -m command -a 'id'
 ```
-![check information about localhost](../../images/4/4.1/check_localhost.png)
+![check information about localhost](../../images/4/lab-4.1/check_localhost.png)
 
 #### 4. Update content to file /etc/motd.
 ```powershell
@@ -25,7 +25,7 @@ student@pod-username-controller:~$ ansible pod-username-managed1 --become -u stu
 
 student@pod-username-controller:~$ ansible pod-username-managed1 -u student -m command -a 'cat /etc/motd'
 ```
-![update content of Massage of the Day (/etc/motd)](../../images/4/4.1/update_motd.png)
+![update content of Massage of the Day (/etc/motd)](../../images/4/lab-4.1/update_motd.png)
 
 #### 5. Verify.
 ```powershell
@@ -38,7 +38,7 @@ logout
 Connection to pod-username-managed1 closed.
 student@pod-username-controller:~$ 
 ```
-![verify the content of /etc/motd has changed](../../images/4/4.1/verify.png)
+![verify the content of /etc/motd has changed](../../images/4/lab-4.1/verify.png)
 
 
 ### Summary

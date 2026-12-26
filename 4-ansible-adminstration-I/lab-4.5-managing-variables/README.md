@@ -6,7 +6,7 @@ student@pod-username-controller:~$ cd ~
 student@pod-username-controller:~$ mkdir data-variables/
 student@pod-username-controller:~$ cd data-variables/
 ```
-![create directory for ansible](../../images/4/lab4.5/create_dir.png)
+![create directory for ansible](../../images/4/lab-4.5/create_dir.png)
 
 #### 2. Create ansible local configuration.
 ```powershell
@@ -18,7 +18,7 @@ inventory = ./inventory
 remote_user = student
 host_key_checking = False
 ```
-![create ansible configuration](../../images/4/lab4.5/ansible.cfg.png)
+![create ansible configuration](../../images/4/lab-4.5/ansible.cfg.png)
 
 #### 3. Create an inventory.
 ```powershell
@@ -28,7 +28,7 @@ student@pod-username-controller:~$ vim inventory
 [webserver]
 pod-username-managed2
 ```
-![create inventory](../../images/4/lab4.5/inventory.png)
+![create inventory](../../images/4/lab-4.5/inventory.png)
 
 #### 4. Create playbook.
 ```powershell
@@ -80,28 +80,28 @@ student@pod-username-controller:~$ vim playbook.yml
         var: Result.content
 ```
 
-![create playbook](../../images/4/lab4.5/playbook.png)
+![create playbook](../../images/4/lab-4.5/playbook.png)
 
 #### 5. Running playbook.
 ```powershell
 student@pod-username-controller:~$ ansible-playbook --syntax-check playbook.yml
 student@pod-username-controller:~$ ansible-playbook playbook.yml
 ```
-![syntax check playbook ](../../images/4/lab4.5/playbook_syntax_check.png)
-![run playbook ](../../images/4/lab4.5/run_playbook.png)
+![syntax check playbook ](../../images/4/lab-4.5/playbook_syntax_check.png)
+![run playbook ](../../images/4/lab-4.5/run_playbook.png)
 
 #### 6. Verify webserver.
 ```powershell
 student@pod-username-controller:~$ curl pod-username-managed2
 ```
-![verify webserver with curl](../../images/4/lab4.5/curl.png)
+![verify webserver with curl](../../images/4/lab-4.5/curl.png)
 
 
 ## Summary
 
 
 ## Troubleshoot
-![error package](../../images/4/lab4.5/error_proccess.png)
+![error package](../../images/4/lab-4.5/error_proccess.png)
 
 #### Error:
 ```yml
@@ -123,7 +123,7 @@ apt-get install apache2=2.4.52-1ubuntu4.29 python3-urllib3=1.26.5-1~exp1ubuntu0.
     ```powershell
     ansible pod-aqmal101-managed2 -b -m command -a "ps -fp 1755"
     ```
-    ![view running 1755](../../images/4/lab4.5/view_running_proccess_node2.png)
+    ![view running 1755](../../images/4/lab-4.5/view_running_proccess_node2.png)
 
 2. Check who handle APT lock
     ```powershell
@@ -134,7 +134,7 @@ apt-get install apache2=2.4.52-1ubuntu4.29 python3-urllib3=1.26.5-1~exp1ubuntu0.
     ```powershell
     ansible pod-aqmal101-managed2 -b -m command -a "systemctl status unattended-upgrades"
     ```
-    ![view running 1755](../../images/4/lab4.5/view_running_proccess_node2.png)
+    ![view running 1755](../../images/4/lab-4.5/view_running_proccess_node2.png)
 
 4. Recomended Step\
   add `lock_timeout` in task API playbook

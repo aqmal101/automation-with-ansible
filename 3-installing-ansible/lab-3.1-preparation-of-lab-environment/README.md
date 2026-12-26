@@ -15,7 +15,7 @@ This guide is intended to independently setup the Automation with Ansible lab en
 2. On the **Network** tab, select **NAT Network** menu and select **Create**.
 3. Then enter the network ip that will be used `192.168.0.0/24` and click **ok**.
 
-    ![setup NAT](../../images/3/lab3.1/setup_nat.png)
+    ![setup NAT](../../images/3/lab-3.1/setup_nat.png)
     
 
 ## Setup Host Only
@@ -23,30 +23,30 @@ This guide is intended to independently setup the Automation with Ansible lab en
 
 2. In Host-Only Network Menu on the Adapter tab enter IP `10.10.10.1`, netmask `255.255.255.0`, Disable DHCP and then **Apply**.
     
-    ![setup Host Only](../../images/3/lab3.1/setup_host_only.png)
+    ![setup Host Only](../../images/3/lab-3.1/setup_host_only.png)
 
 ## Import VM
 1. To import a vm, click the **File** menu and select **Import Appliance...**
 
 2. On the import virtual Appliance tab, in the File column enter the ova file that was downloaded previously, then click Next, change the name to `Ansible-controller` then **Finish** and wait for the process.
-    ![import appliance](../../images/3/lab3.1/import_file.png)
-    ![set name appliance](../../images/3/lab3.1/setname.png)
+    ![import appliance](../../images/3/lab-3.1/import_file.png)
+    ![set name appliance](../../images/3/lab-3.1/setname.png)
 
 
 ## Clone VM
 1. Right-click on the `Ansible-controller` vm and select **Clone**.
-    ![clone vm](../../images/3/lab3.1/clone_ans1.png)
+    ![clone vm](../../images/3/lab-3.1/clone_ans1.png)
 
 2. Change the name to ``Ansible-managed1`` and click **Next**
 3. In Clone Type select Full Clone and click Finish
-    ![set name for ansible clone 1](../../images/3/lab3.1/set_ans_clone1.png)
+    ![set name for ansible clone 1](../../images/3/lab-3.1/set_ans_clone1.png)
 
 4. Right-click on the `Ansible-controller` vm again and select `Clone`
-    ![set name for ansible clone 2](../../images/3/lab3.1/clone_ans2.png)
+    ![set name for ansible clone 2](../../images/3/lab-3.1/clone_ans2.png)
 
 5. Change the name to ``Ansible-managed2`` and click **Next**
 6. In Clone Type select **Full Clone** and click **Finish**
-    ![set name for ansible clone 2](../../images/3/lab3.1/set_ans_clone2.png)
+    ![set name for ansible clone 2](../../images/3/lab-3.1/set_ans_clone2.png)
 
 
 
@@ -54,35 +54,35 @@ This guide is intended to independently setup the Automation with Ansible lab en
 1. Turn on the vm `Ansible-controller` with click start
 2. The console will then open, and login. 
 3. Edit `/etc/netplan/50-cloud-init.yaml` replace as below
-    ![50-cloud-init.yaml](../../images/3/lab3.1/50-cloud-init.yaml1.png)
+    ![50-cloud-init.yaml](../../images/3/lab-3.1/50-cloud-init.yaml1.png)
 4. Use the `sudo netplan apply` command to apply the latest network configuration, then Verify with the ip a command.
 5. Change hostname to `pod-username-controller`
-    ![change hostname](../../images/3/lab3.1/pod1-hostname-before.png)
-    ![change hostname](../../images/3/lab3.1/pod1-hostname-after.png)
+    ![change hostname](../../images/3/lab-3.1/pod1-hostname-before.png)
+    ![change hostname](../../images/3/lab-3.1/pod1-hostname-after.png)
 6. Map host on `/etc/hosts`
-    ![image](../../images/3/lab3.1/maphost_pod.png)
+    ![image](../../images/3/lab-3.1/maphost_pod.png)
 
 
 ### Network Configuration and Hosts Configuration on VM `Ansible-managed1`
 1. Turn on the vm `Ansible-managed1` with click start
 2. The console will then open, and login. 
 3. Edit `/etc/netplan/50-cloud-init.yaml` replace as below
-    ![image](../../images/3/lab3.1/50-cloud-init.yaml2.png)
+    ![image](../../images/3/lab-3.1/50-cloud-init.yaml2.png)
 4. Use the sudo netplan apply command to apply the latest network configuration, then Verify with the ip a command.
 5. Change hostname to `pod-username-managed1`
 6. Map host on `/etc/hosts`
-    ![image](../../images/3/lab3.1/maphost_pod.png)
+    ![image](../../images/3/lab-3.1/maphost_pod.png)
 
 
 ### Network Configuration and Hosts Configuration on VM `Ansible-managed2`
 1. Turn on the vm `Ansible-managed2` with click start
 2. The console will then open, and login. 
 3. Edit `/etc/netplan/50-cloud-init.yaml` replace as below
-    ![image](../../images/3/lab3.1/50-cloud-init.yaml3.png)
+    ![image](../../images/3/lab-3.1/50-cloud-init.yaml3.png)
 4. Use the sudo netplan apply command to apply the latest network configuration, then Verify with the ip a command.
 5. Change hostname to `pod-username-managed2`
 6. Map host on `/etc/hosts`
-        ![image](../../images/3/lab3.1/maphost_pod.png)
+        ![image](../../images/3/lab-3.1/maphost_pod.png)
 
 Create and Distribute SSH Keygen
 Execute on all nodes

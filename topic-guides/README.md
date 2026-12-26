@@ -6,7 +6,7 @@ This guide summarizes the learning objectives, concepts, commands, exercises, ex
 
 ### 01 — Introduction to Ansible
 
-This chapter introduces Ansible through five topics: [what Ansible is](../1-introduction-to-ansible/1.1-what-is-ansible/README.md), [use cases](../1-introduction-to-ansible/1.2-use-case-ansible/README.md), [how it works](../1-introduction-to-ansible/1.3-how-ansible-works/README.md), [Ansible vs. Ansible Core](../1-introduction-to-ansible/1.4-ansible-vs-ansible-core/README.md), and the [release cycle](../1-introduction-to-ansible/1.5-ansible-release-cycle/README.md).
+This chapter introduces Ansible through five topics: [what Ansible is](../1-introduction-to-ansible/lab-1.1-what-is-ansible/README.md), [use cases](../1-introduction-to-ansible/lab-1.2-use-case-ansible/README.md), [how it works](../1-introduction-to-ansible/lab-1.3-how-ansible-works/README.md), [Ansible vs. Ansible Core](../1-introduction-to-ansible/lab-1.4-ansible-vs-ansible-core/README.md), and the [release cycle](../1-introduction-to-ansible/lab-1.5-ansible-release-cycle/README.md).
 
 - **Learning Objectives:** Explain Ansible as an IT automation tool; identify where it is useful; describe the control-node/managed-node workflow; distinguish the Ansible community package from `ansible-core`; and explain why release and maintenance status matters when choosing a version.
 - **Key Concepts:** Configuration management, application deployment, cloud and network automation, orchestration, agentless operation, modules, plugins, collections, control node, managed nodes, Ansible Automation Platform (AAP), `ansible` community package, `ansible-core`, release cadence, maintenance windows, and end of life (EOL).

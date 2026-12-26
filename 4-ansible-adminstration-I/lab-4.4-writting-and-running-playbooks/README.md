@@ -7,7 +7,7 @@ student@pod-username-controller:~$ cd ~/
 student@pod-username-controller:~$ mkdir -p playbook-basic/files
 student@pod-username-controller:~$ cd playbook-basic
 ```
-![create directory](../../images/4/4.4/create_dir.png)
+![create directory](../../images/4/lab-4.4/create_dir.png)
 
 #### 2. Create ansible configuration.
 ```powershell
@@ -18,7 +18,7 @@ student@pod-username-controller:~$ vim ansible.cfg
 inventory = ./inventory
 remote_user =student
 ```
-![create ansible configuration](../../images/4/4.4/create_ansible_conf.png)
+![create ansible configuration](../../images/4/lab-4.4/create_ansible_conf.png)
 
 #### 3. Create inventory.
 ```
@@ -28,7 +28,7 @@ student@pod-username-controller:~$ vim inventory
 [web]
 pod-username-managed1
 ```
-![create inventory](../../images/4/4.4/create_inventory.png)
+![create inventory](../../images/4/lab-4.4/create_inventory.png)
 
 #### 4. Create playbook.
 ```powershell
@@ -37,7 +37,7 @@ student@pod-username-controller:~$ echo "This is a test page." > files/index.htm
 ```powershell
 student@pod-username-controller:~$ vim site.yml
 ```
-![create html page](../../images/4/4.4/create_html.png)
+![create html page](../../images/4/lab-4.4/create_html.png)
 
 ```yml
 ---
@@ -59,19 +59,19 @@ student@pod-username-controller:~$ vim site.yml
         state: started
         enabled: true
 ```
-![create playbook](../../images/4/4.4/create_playbook.png)
+![create playbook](../../images/4/lab-4.4/create_playbook.png)
 
 #### 5. Run playbook.
 ```powershell
 student@pod-username-controller:~$ ansible-playbook site.yml
 ```
-![run playbook](../../images/4/4.4/run_playbook.png)
+![run playbook](../../images/4/lab-4.4/run_playbook.png)
 
 #### 6. Verify webserver.
 ```powershell
 student@pod-username-controller:~$ curl pod-username-managed1
 ```
-![verify webserver](../../images/4/4.4/verify_webservers.png)
+![verify webserver](../../images/4/lab-4.4/verify_webservers.png)
 
 ## Summary
 This sub modul is learn about writting and running playbooks, the steps is start with create directory, start create ansible configuration with declaration is inventory is in `./inventory` and the remote user on other pod is named `student`, then create inventory to declare group `web` had member is node `pod-aqmal101-managed1`.
