@@ -67,3 +67,8 @@ student@pod-username-controller:~$ ansible-playbook -i inventory site.yml
 student@pod-username-controller:~$ curl pod-username-managed1/<username>.html
 ```
 ![curl](../../images/4/lab-4.6/curl.png)
+
+
+
+## Summary
+This sub modul is learn to use `jinja2 template`, its starts declare inventory with `pod-managed2` as a webservers, then declare task to install package `apache2`, restart services and then copy html from local to remote destination. Before running playbook, checking the syntax to make sure the syntaxs is correct and there is no typo, then run playbook and verify result with `curl`.
