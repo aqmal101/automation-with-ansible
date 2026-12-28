@@ -42,3 +42,10 @@ from the control node using the uri module. Check for a return status code of 20
 - Make sure the `apache2` service is running.
 - Make sure the `/var/www/html/index.html` file is exist in the managed `pod-username-managed2`.
 - Test webserver on `pod-username-managed2`. make sure the 'adinusa lab quiz variables - username' text its appears.
+
+## Summary 
+in this sub modul we challenged to work with playbook, first of all we have to create folder `quiz-2` as work directory, in this folder we must have  `ansible.cfg`, `inventory`, and `quiz-2_playbook.yml` init.
+
+Playbook must contain task to make sure `apache2` and `python3-urllib3` is running properly, its begin with get latest version to the packages so the web is up to date and ended with start the `apache2` service. `package_required`, `web_service`, `content_file` and `destination_file` must written in variable.
+
+Playbook also contain task to test web service from control node (`localhost`) and using `uri` module with status code is `200`.
