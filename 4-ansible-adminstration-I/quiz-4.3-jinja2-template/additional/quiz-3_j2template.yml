@@ -1,0 +1,96 @@
+- name: Configure Nginx and MariaDB on Webservers
+  hosts: webservers
+  become: true
+
+  tasks:
+    - name: Install GPG prerequisites
+      apt:
+        name:
+          - gnupg
+          - ca-certificates
+        state: present
+
+    - name: Create Nginx keyring directory
+      file:
+        path: /usr/share/keyrings
+        state: directory
+        mode: '0755'
+
+    - name: Create MariaDB keyring directory
+      file:
+        path: /etc/apt/keyrings
+        state: directory
+        mode: '0755'
+
+    - name: Download Nginx signing key
+      get_url:
+        url: https://nginx.org/keys/nginx_signing.key
+        dest: /tmp/nginx_signing.key
+        mode: '0644'
+
+    - name: Convert Nginx signing key to GPG keyring
+      command:
+        cmd: gpg --dearmor --yes --output /usr/share/keyrings/nginx-archive-keyring.gpg /tmp/nginx_signing.key
+        creates: /usr/share/keyrings/nginx-archive-keyring.gpg
+
+    - name: Download MariaDB signing key
+      get_url:
+        url: https://mariadb.org/mariadb_release_signing_key.pgp
+        dest: /etc/apt/keyrings/mariadb-keyring.pgp
+        mode: '0644'
+
+    - name: Add Nginx repository
+      template:
+        src: files/nginx.list.j2
+        dest: /etc/apt/sources.list.d/nginx.list
+        owner: root
+        group: root
+        mode: '0644'
+
+    - name: Add MariaDB repository
+      template:
+        src: files/mariadb.list.j2
+        dest: /etc/apt/sources.list.d/mariadb.list
+        owner: root
+        group: root
+        mode: '0644'
+
+    - name: Change Nginx listening port
+      lineinfile:
+        path: /etc/nginx/conf.d/default.conf
+        regexp: '^\s*listen\s+80;'
+        line: '    listen       8080;'
+
+    - name: Test Nginx configuration
+      command: nginx -t
+      changed_when: false
+
+    - name: Restart Nginx service
+      service:
+        name: nginx
+        state: restarted
+        enabled: true
+
+    - name: Update APT repository
+      apt:
+        update_cache: true
+
+    - name: Required packages are installed and up to date
+      apt:
+        update_cache: yes
+        force_apt_get: yes
+        state: latest
+        name:
+          - nginx
+          - mariadb-server
+          - mariadb-client
+
+    - name: The Nginx service is started and enabled
+      service: name=nginx state=started enabled=true
+
+    - name: The MariaDB service is started and enabled
+      service: name=mariadb state=started enabled=true
+~
+~
+~
+                                                                           
